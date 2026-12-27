@@ -37,14 +37,14 @@ make help
 ```bash
 make install   # web 用 pnpm、server 用 npm
 make build     # 构建前端，产物由后端自动托管
-make start     # 后台启动/重启开发服务（6861/6862）
+make start     # 后台启动/重启开发服务（9182/9181）
 make serve     # 构建并前台启动生产服务；make serve-bg 后台启动
 ```
 
-开发时前后端要一起跑：`make start`（后台常驻，重复执行会先停止再重启）；前台开发用 `make dev`。默认后端 `6861`、前端 `6862`；端口、数据目录、上传上限可覆盖，例如：
+开发时前后端要一起跑：`make start`（后台常驻，重复执行会先停止再重启）；前台开发用 `make dev`。默认后端 `9182`、前端 `9181`；端口、数据目录、上传上限可覆盖，例如：
 
 ```bash
-make start PORT=6861 WEB_PORT=6862 DATA_DIR=/tmp/landrop MAX_FILE=5368709125
+make start PORT=9182 WEB_PORT=9181 DATA_DIR=/tmp/landrop MAX_FILE=5368709125
 ```
 
 `MAX_FILE` 必须是字节数；清理用 `make clean` / `make clean-all`，两者都不会碰数据目录。
@@ -65,14 +65,14 @@ make start PORT=6861 WEB_PORT=6862 DATA_DIR=/tmp/landrop MAX_FILE=5368709125
 
 ```
 LanDrop 已启动
-局域网地址：http://192.168.31.28:3000
-配对二维码：http://192.168.31.28:3000/api/pair/qrcode
+局域网地址：http://192.168.31.28:9182
+配对二维码：http://192.168.31.28:9182/api/pair/qrcode
 ```
 
 ## 手机 / 平板连接
 
 1. 确保设备和服务器在同一个 Wi-Fi，路由器没有开启「AP 隔离 / 客户端隔离」。
-2. 在电脑浏览器打开 `http://<服务器IP>:3000/api/pair/qrcode`，显示配对二维码。
+2. 在电脑浏览器打开 `http://<服务器IP>:9182/api/pair/qrcode`，显示配对二维码。
 3. 用 iPhone / iPad 自带相机扫码，在提示中打开 Safari。
 4. 进入后点「添加到主屏幕」，下次一点即开。
 
@@ -98,7 +98,7 @@ data/
 
 可用环境变量覆盖：
 
-- `LANDROP_PORT`：端口，默认 6861，必须是正整数
+- `LANDROP_PORT`：端口，默认 9182，必须是正整数
 - `LANDROP_DATA_DIR`：数据目录，相对路径按项目根目录解析
 - `LANDROP_MAX_FILE`：单文件上限，字节数，默认 10737418240（10GB）；非法值会导致启动失败
 

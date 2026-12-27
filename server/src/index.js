@@ -58,8 +58,9 @@ app.use(express.json({ limit: '1mb' }));
 const ip = lanIPv4();
 const baseUrl = `http://${ip}:${config.port}`;
 
-// 前端同源加载；开发模式下 vite 在 5173，额外放行它。
-const allowedOrigins = [baseUrl, 'http://localhost:5173', 'http://127.0.0.1:5173'];
+// 前端同源加载；开发模式下 vite 端口由 VITE_WEB_PORT 传入（默认 9181），额外放行它。
+const devWebPort = Number(process.env.VITE_WEB_PORT) || 9181;
+const allowedOrigins = [baseUrl, `http://localhost:${devWebPort}`, `http://127.0.0.1:${devWebPort}`];
 
 const server = http.createServer(app);
 const io = new SocketIOServer(server, { path: '/socket.io', cors: { origin: allowedOrigins } });
